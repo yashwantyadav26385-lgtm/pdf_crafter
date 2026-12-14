@@ -27,9 +27,10 @@ jobs:
           fi
           echo "PROJECT_DIR=$(dirname "$G")" >> $GITHUB_ENV
 
-      - name: Create debug keystore
+      - name: Create missing helper files
         working-directory: ${{ env.PROJECT_DIR }}
         run: |
+          echo "# placeholder" > .env.example
           keytool -genkeypair -v -keystore debug.keystore \
             -storepass android -alias androiddebugkey -keypass android \
             -keyalg RSA -keysize 2048 -validity 10000 \
